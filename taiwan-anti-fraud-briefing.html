@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>網路防詐行動課｜台灣真實案例宣講</title>
+<style>
+:root{--navy:#10233e;--ink:#132b43;--muted:#617389;--paper:#f5f8f8;--white:#fff;--mint:#17b69b;--red:#e34c4b;--orange:#ed9c26;--blue:#367dcb;--line:#d8e4e8}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#101c2f;color:var(--ink)}body{overflow:hidden}
+button,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #f6c75c;outline-offset:4px}button:disabled{opacity:.35;cursor:not-allowed}
+#app{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#stage{flex:1;min-height:0;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#263d55,#101c2f 84%)}
+#frame{width:1280px;height:720px;position:absolute;transform-origin:center;box-shadow:0 16px 60px #0007;isolation:isolate}
+.slide{position:absolute;width:1280px;height:720px;background:var(--paper);overflow:hidden;display:none;padding:48px 62px 50px;flex-direction:column}
+.slide.active{display:flex}
+.slide.dark{background:var(--navy);color:white}
+.s-header{display:flex;justify-content:space-between;align-items:center;font-size:17px;letter-spacing:2px;color:var(--muted);font-weight:800; margin-bottom:16px}
+.dark .s-header{color:#a8bbc9}
+.s-header .section{display:flex;align-items:center;gap:10px}
+.s-header .section:before{content:"";display:inline-block;width:28px;height:5px;background:var(--mint);border-radius:4px}
+h1,h2,h3,p{margin:0}h1{font-size:76px;line-height:1.08;letter-spacing:-2px;font-weight:900}h2{font-size:45px;line-height:1.17;letter-spacing:-.7px;font-weight:900;margin-bottom:13px}h3{font-size:27px;line-height:1.2;font-weight:900}p{font-size:27px;line-height:1.5}
+.subtitle{font-size:23px;color:var(--muted);line-height:1.42;margin-bottom:24px}.dark .subtitle{color:#b4c5d7}
+.footer{position:absolute;bottom:20px;left:62px;right:62px;display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;line-height:1.25}
+.footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}.dark .footer{color:#aec3d4;border-color:#45607a}.footer span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.em{color:var(--mint)}.danger{color:var(--red)}.accent{color:#147d75}
+.tag{display:inline-block;font-weight:800;font-size:21px;padding:7px 13px;background:#d9f2ed;color:#14665b;border-radius:8px}
+.tag.red{background:#ffe3df;color:#b52b2b}.tag.orange{background:#fff0cc;color:#865408}
+.cover{padding:56px 62px;background:linear-gradient(106deg,#10233e 0%,#10233e 59%,#143b51 59%,#1c655c 100%);color:white}
+.cover-copy{width:57%;margin-top:53px}.cover .mini{font-size:22px;letter-spacing:3px;color:#72e6c7;font-weight:800;margin-bottom:25px}
+.cover h1{font-size:86px;line-height:1.12}.cover h1 span{color:#6ce1c8}.cover .deck-sub{margin-top:26px;font-size:29px;line-height:1.5;max-width:580px;color:#d9e9ee}.cover .date{font-size:21px;margin-top:34px;color:#b8d1ce}
+.cover .footer{border-color:#527080;color:#c2d5dd}
+.cover-art{position:absolute;right:38px;top:89px;width:480px;height:510px;display:grid;place-items:center}
+.orbit{width:410px;height:410px;border:2px solid #75cbbb42;border-radius:50%;position:absolute}.orbit:after,.orbit:before{content:"";position:absolute;border:2px solid #75cbbb2c;border-radius:50%;inset:34px}.orbit:after{inset:-35px}
+.phone{width:245px;height:426px;border-radius:40px;background:#ebf5f9;border:9px solid #091b2e;box-shadow:20px 24px 40px #0004;transform:rotate(-9deg);overflow:hidden;position:relative}
+.phone-top{height:48px;background:#d6e8ef;display:grid;place-items:center;color:#203751;font-size:16px;font-weight:900}.phone-top:before{content:"";height:9px;width:64px;border-radius:10px;background:#10233e;position:absolute;top:7px}
+.phone-msg{margin:25px 17px;padding:17px;background:white;border:1px solid #d0dfe4;border-radius:11px;font-size:20px;font-weight:700;color:#263c50;line-height:1.4}
+.phone-msg small{display:block;color:#d43737;font-size:15px;margin-bottom:8px}.phone .faux-btn{padding:9px 10px;margin:0 15px;text-align:center;background:#ffe3df;color:#b83535;border-radius:6px;font-weight:900;font-size:18px}
+.shield{position:absolute;right:15px;bottom:54px;width:195px;height:216px;display:grid;place-items:center;filter:drop-shadow(0 15px 18px #0005);background:#79e4c7;clip-path:polygon(50% 0,94% 15%,90% 62%,75% 82%,50% 100%,25% 82%,10% 62%,6% 15%)}
+.shield span{font-size:100px;color:#103f3f;font-weight:900;transform:translateY(-10px)}
+.cover-note{position:absolute;right:20px;bottom:0;font-size:13px;color:#bbd5d1}
+.hero-question{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;margin-top:20px;flex:1;align-items:center;padding-bottom:30px}
+.msg{border:2px solid #d7e2e7;background:#ffffff;border-radius:25px;padding:32px;box-shadow:0 16px 0 #dce7e9;position:relative}
+.msg:after{content:"";position:absolute;bottom:-12px;left:39px;border-style:solid;border-width:12px 14px 0 14px;border-color:white transparent transparent transparent}
+.msg-label{color:var(--muted);font-size:19px;font-weight:800;margin-bottom:15px}.msg p{font-size:32px;line-height:1.45;font-weight:800}.msg .untrusted{color:var(--red)}
+.prompt-copy h3{font-size:44px;line-height:1.2;margin-bottom:18px}.prompt-copy p{font-size:26px}
+.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:28px}
+.metric{border-top:5px solid var(--mint);padding-top:22px}.metric.loss{border-color:var(--red)}.metric .label{font-size:25px;font-weight:800;color:var(--muted)}.metric .value{font-size:90px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.18;letter-spacing:-3px}.metric .value small{font-size:34px;letter-spacing:0}.metric .change{font-size:26px;font-weight:900;color:#147d75}.metric.loss .change{color:#d23b39}
+.daily-strip{margin-top:35px;display:flex;justify-content:space-between;background:#e4edef;padding:24px 28px;border-radius:10px;font-size:26px;font-weight:700;gap:25px}.daily-strip strong{font-size:35px}
+.chart-layout{display:grid;grid-template-columns:1.6fr 1fr;gap:50px;align-items:center;margin-top:16px}
+.chart{display:grid;gap:26px}.chart-row{display:grid;grid-template-columns:210px 1fr 112px;align-items:center;gap:12px;font-size:23px;font-weight:800}.track{height:46px;border-radius:4px;background:#dce7e9}.bar{height:100%;background:var(--mint);border-radius:4px}.bar.orange{background:#eb9c36}.bar.gray{background:#8da9b6}.chart-row b{text-align:right;font-size:25px}.chart-insight{border-left:4px solid var(--mint);padding-left:27px}.chart-insight .big{font-size:100px;font-weight:900;line-height:1.1;color:#167967}.chart-insight p{font-size:27px;line-height:1.4;margin-top:8px}
+.case-main{display:grid;grid-template-columns:1.16fr .84fr;gap:38px;margin-top:15px;align-items:stretch;flex:1;min-height:0;padding-bottom:35px}
+.case-story{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.case-story .story{font-size:31px;line-height:1.5;max-width:650px}
+.case-story .question{border-left:5px solid var(--orange);background:#fff4da;padding:15px 18px;font-size:23px;line-height:1.4;font-weight:800}
+.case-right{background:#eaf1f3;border-radius:20px;padding:29px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;position:relative}
+.case-right .concept{font-size:63px;line-height:1;text-align:right;position:absolute;top:25px;right:20px}
+.case-right .result{padding-right:60px}.case-right .result .val{font-size:53px;line-height:1.13;font-weight:900;letter-spacing:-1px;margin-top:12px;color:#c63939}.case-right .result.good .val{color:#137767}
+.case-right .result .detail{font-size:21px;color:var(--muted);margin-top:7px;font-weight:700}
+.tip{border-top:2px solid #c2d4d8;padding-top:20px}.tip h3{font-size:20px;letter-spacing:2px;color:#116c62;margin-bottom:10px}.tip p{font-size:28px;line-height:1.35;font-weight:900}
+.trend-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 35px;margin-top:20px}
+.trend{display:flex;gap:18px;align-items:center;min-height:112px;border-top:2px solid #d6e4e7;padding-top:16px}.trend-icon{width:76px;height:76px;display:grid;place-items:center;background:#e1efed;border-radius:17px;font-size:36px;flex:none}.trend h3{font-size:26px;margin-bottom:4px}.trend p{font-size:21px;color:var(--muted);line-height:1.35}
+.psych-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:stretch;margin-top:35px}.psych{border-top:6px solid var(--mint);padding:18px 9px 10px 0}.psych:nth-child(2){border-color:var(--red)}.psych:nth-child(3){border-color:var(--orange)}.psych:nth-child(4){border-color:var(--blue)}.psych:nth-child(5){border-color:#8564ae}.psych .ico{font-size:59px;margin-bottom:20px}.psych h3{font-size:31px;margin-bottom:15px}.psych p{font-size:23px;line-height:1.45;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:23px;margin-top:30px}.step{border-top:8px solid var(--red);padding:20px 10px 0}.step:nth-child(2){border-color:var(--orange)}.step:nth-child(3){border-color:var(--blue)}.step:nth-child(4){border-color:var(--mint)}.step .han{font-size:110px;font-weight:900;line-height:1.1;color:#d84242}.step:nth-child(2) .han{color:#b77b17}.step:nth-child(3) .han{color:#286bb8}.step:nth-child(4) .han{color:#128171}.step h3{font-size:31px;margin:14px 0}.step p{font-size:24px;line-height:1.4;color:var(--muted)}
+.quiz{display:grid;grid-template-columns:.85fr 1.15fr;gap:38px;margin-top:15px;padding-bottom:25px;flex:1;min-height:0}.quiz .scenario{background:#e5eff1;border-radius:20px;padding:28px;display:flex;flex-direction:column;justify-content:center}.quiz .scenario p{font-size:32px;font-weight:800;line-height:1.4}.answers{display:flex;flex-direction:column;gap:12px;justify-content:center}.answer{border:2px solid #cadbdf;border-radius:11px;padding:13px 18px;background:white;color:var(--ink);text-align:left;font-size:25px;font-weight:700;display:flex;align-items:center;gap:16px;min-height:73px}.answer span{background:#e8f0f1;border-radius:8px;padding:5px 11px;font-weight:900}.answer:hover{border-color:#179e89}.answer.correct{background:#d8f4e8;border-color:#209b7f;color:#075e4d}.answer.wrong{background:#ffe4e1;border-color:#ec7770;color:#a12c29}.feedback{min-height:65px;background:#e9f1f3;border-radius:9px;padding:12px 16px;font-size:21px;line-height:1.35;font-weight:800}.feedback.ok{background:#d8f4e8;color:#075e4d}.feedback.bad{background:#ffe4e1;color:#a12c29}
+.call-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;margin-top:25px}.call-step{border-top:5px solid var(--mint);padding-top:22px}.call-step .n{font-size:62px;font-weight:900;color:#118271}.call-step h3{margin:5px 0 15px;font-size:33px}.call-step p{font-size:26px}
+.help-line{background:var(--navy);color:#fff;padding:24px 35px;margin-top:32px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-radius:13px}.help-line strong{font-size:54px;color:#72e6c7}.help-line span{font-size:24px}
+.closing-content{margin:auto 0;padding-bottom:30px}.closing-content h2{font-size:73px;line-height:1.23;max-width:1050px}.closing-content p{font-size:31px;line-height:1.5;margin-top:28px;color:#bee6df}.closing-content .closing-mark{font-size:25px;font-weight:900;color:#72e6c7;margin-bottom:25px}
+.source-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 30px;margin-top:4px}.source-item{border-bottom:1px solid #d3e0e3;padding:5px 0 7px}.source-item .date{font-size:17px;color:var(--muted);font-weight:700}.source-item a{font-size:21px;font-weight:800;line-height:1.2;color:#135d8d;text-decoration:underline;text-underline-offset:3px;display:block;margin-top:3px}.source-foot{font-size:19px;color:var(--muted);line-height:1.35;margin-top:11px}
+#toolbar{height:65px;flex:none;background:#101c2f;color:#e4edf5;display:flex;align-items:center;gap:12px;padding:9px 18px;z-index:10;border-top:1px solid #324758}
+#toolbar button{background:#253d53;color:#fff;border:1px solid #476176;border-radius:9px;padding:9px 14px;white-space:nowrap;font-weight:800;font-size:15px}
+#toolbar button:hover{background:#36566b}#toolbar button.primary{background:#187c72;border-color:#229d90}#toolbar #counter{font-size:16px;font-weight:800;min-width:70px;text-align:center}
+#progress{height:5px;background:#0d1825;flex:none}#progress>div{height:100%;background:#45d8b6;transition:width .18s ease}
+#toolbar .spacer{flex:1}#currentTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b4c7d6;font-size:15px}
+#overview,#notes{display:none;position:fixed;z-index:20;background:#10233ef5;color:white;border:1px solid #4e6777;border-radius:15px;box-shadow:0 22px 65px #0007}
+#overview.open{display:flex;flex-direction:column;inset:5vh 7vw;overflow:hidden}
+.overlay-head{display:flex;align-items:center;justify-content:space-between;padding:20px 25px;border-bottom:1px solid #496478}.overlay-head h2{font-size:26px;margin:0}.close{color:white;border:1px solid #668391;background:#294459;border-radius:9px;padding:8px 13px}
+#slideLinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;padding:22px;overflow:auto}
+#slideLinks button{text-align:left;background:#223e54;color:white;border:1px solid #496478;border-radius:10px;padding:13px 16px;font-size:17px;font-weight:800;line-height:1.35;min-height:73px}#slideLinks button.current{border-color:#6de0c2;background:#19554e}#slideLinks small{display:block;font-size:12px;color:#b8d2dc;margin-bottom:6px}
+#notes.open{display:block;right:20px;bottom:80px;width:min(550px,calc(100vw - 40px));max-height:50vh;overflow:auto}
+#notes p{font-size:19px;line-height:1.6;padding:20px 25px}
+@media(max-width:660px){#toolbar{gap:7px;padding:7px;height:58px}#toolbar button{font-size:13px;padding:10px 9px}#toolbar #counter{min-width:47px;font-size:13px}#currentTitle,#fullscreen{display:none}#toolbar .spacer{display:none}}
+@media print{@page{size:13.333in 7.5in;margin:0}html,body,#app,#stage{height:auto!important;display:block!important;overflow:visible!important;background:white!important}#frame{position:static;width:1280px;height:auto;transform:none!important;box-shadow:none} .slide{display:flex!important;position:relative;page-break-after:always;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}#toolbar,#progress,#overview,#notes{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="stage"><main id="frame" aria-label="防詐宣講簡報"></main></div>
+<div id="progress"><div></div></div>
+<nav id="toolbar" aria-label="簡報控制">
+<button id="prev" title="上一頁（←）">← 上一頁</button><span id="counter" aria-live="polite"></span><button id="next" class="primary" title="下一頁（→ 或空白鍵）">下一頁 →</button>
+<span id="currentTitle"></span><span class="spacer"></span>
+<button id="overviewBtn" title="投影片目錄（O）">目錄</button><button id="notesBtn" title="講者提示（N）">講者提示</button><button id="fullscreen" title="全螢幕（F）">全螢幕</button>
+</nav></div>
+<section id="overview" role="dialog" aria-modal="true" aria-label="簡報目錄"><div class="overlay-head"><h2>簡報目錄</h2><button class="close" data-close="overview">關閉</button></div><div id="slideLinks"></div></section>
+<section id="notes" role="dialog" aria-label="講者提示"><div class="overlay-head"><h2>講者提示</h2><button class="close" data-close="notes">關閉</button></div><p id="noteText"></p></section>
+<script>
+'use strict';
+const links={
+stats:'https://www.cib.npa.gov.tw/ch/app/news/view?id=1887&module=news&serno=8bc582d7-4ad6-458e-bd1c-53b2b03879f1',
+pumpkin:'https://n.yam.com/Article/20261218520240',
+invest:'https://www.cna.com.tw/news/asoc/202612170192.aspx',
+game:'https://www.chcg.gov.tw/ch2/newsdetail.aspx?bull_id=443158',
+app:'https://www.cna.com.tw/news/asoc/202612130102.aspx',
+screen:'https://www.cna.com.tw/news/ahel/202612095002.aspx',
+web:'https://www.cna.com.tw/news/asoc/202612090192.aspx',
+apple:'https://www.cib.npa.gov.tw/ch/app/news/view?id=1887&module=news&serno=8975faf9-d1f6-4eea-a0c9-ed2b293b25ee',
+friend:'https://www.cna.com.tw/postwrite/chi/451799',
+service:'https://www.cib.npa.gov.tw/ch/app/news/view?id=1887&module=news&serno=0185781b-300e-4700-9c89-50cd36f951ed',
+dashboard:'https://165dashboard.tw/', police:'https://165.npa.gov.tw/'};
+const a=(label,url)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
+const slides=[];
+const add=(title,section,body,source='',notes='',klass='')=>slides.push({title,section,body,source,notes,klass});
+add('網路防詐行動課','封面',`<div class="cover-copy"><div class="mini">台灣真實案例宣講</div><h1>網路防詐<br><span>行動課</span></h1><p class="deck-sub">從真實新聞認識詐騙警訊，<br>練習查證與安全求助。</p><div class="date">資料更新：2026 年 12 月 21 日</div></div><div class="cover-art" aria-label="手機收到可疑訊息與安全盾牌示意"><div class="orbit"></div><div class="phone"><div class="phone-top">陌生訊息</div><div class="phone-msg"><small>⚠ 需要查證</small>您的訂單出現異常，請先確認。</div><div class="faux-btn">先停止操作</div></div><div class="shield"><span>✓</span></div><div class="cover-note">情境示意，非真實簡訊</div></div>`,'數位素養與資訊安全','開場：請大家想一想，今天有沒有收到過陌生簡訊或網路廣告？這堂課從實際新聞出發，練習遇到可疑訊息時的安全反應。','dark cover');
+add('收到這則訊息，你會怎麼做？','開場討論',`<h2>收到這則訊息，你會怎麼做？</h2><p class="subtitle">先觀察訊息，不需要急著回答或操作</p><div class="hero-question"><div class="msg"><div class="msg-label">陌生來訊（情境改編）</div><p>您的訂單異常！<br>請<span class="untrusted">立即處理</span>，否則將繼續扣款。</p></div><div class="prompt-copy"><h3>你真的下過<br>這筆訂單嗎？</h3><p>如果不知道訊息是真是假，應該從哪裡查證？</p></div></div>`,'課堂情境改編，非新聞原文','請學生舉手：會立刻點開？會先去找家長或官方網站查證？不要讓學生實際點擊來路不明的連結。');
+add('案件變少，財損反而增加','全國統計',`<h2>案件變少，財損反而增加</h2><p class="subtitle">2026 年 11 月全國電信網路詐欺受理統計</p><div class="metric-grid"><div class="metric"><div class="label">受理案件</div><div class="value">10,955 <small>件</small></div><div class="change">較去年同期 ↓ 8%</div></div><div class="metric loss"><div class="label">財產損失</div><div class="value danger">54.93 <small>億元</small></div><div class="change">較去年同期 ↑ 7%</div></div></div><div class="daily-strip"><span>平均每天 <strong>約 365 件</strong></span><span>平均每天損失 <strong>約 1.83 億元</strong></span></div>`,'來源：'+a('刑事警察局 2026/12/10',links.stats),'說明：統計為全國電信網路詐欺報案受理數及財損，並非所有案件的實際發生日。每日平均以 11 月 30 天計算。金額為新臺幣。');
+add('兩類詐騙占財損約 63%','全國統計',`<h2>兩類詐騙占財損約 63%</h2><p class="subtitle">2026 年 11 月全國財產損失（新臺幣億元）</p><div class="chart-layout"><div class="chart"><div class="chart-row"><span>假投資</span><div class="track"><div class="bar" style="width:98%"></div></div><b>24.50</b></div><div class="chart-row"><span>假冒機構或公務員</span><div class="track"><div class="bar orange" style="width:40.04%"></div></div><b>10.01</b></div><div class="chart-row"><span>其他詐騙合計</span><div class="track"><div class="bar gray" style="width:81.68%"></div></div><b>20.42</b></div><div style="font-size:18px;color:#617389;text-align:right">各類金額四捨五入至小數點後兩位</div></div><div class="chart-insight"><div class="big">63%</div><p>假投資及假冒機構或公務員合計占比約六成。</p><p style="font-size:21px;color:#617389;margin-top:16px">假投資財損較前月 +81%<br>假冒機構或公務員 +47%</p></div></div>`,'來源：'+a('刑事警察局 2026/12/10',links.stats),'請提醒孩子也可以將防詐知識分享給家人。其他詐騙合計是由全國總財損扣除前兩類計算，並非單一類型。');
+const cases=[
+{title:'買南瓜，差點被騙走 23 萬元',date:'12/18 報導 · 臺南新市',icon:'🛒',story:'民眾透過 Facebook 購買南瓜，對方卻聲稱交易失敗，要求進行網路銀行認證。銀行行員察覺不對，請警方協助。',val:'23 萬 6,106 元',detail:'銀行與警方成功攔阻',good:true,tip:'網路購物不需要額外轉帳來驗證銀行帳戶。',q:'買東西時，為什麼對方要求操作網路銀行？',src:links.pumpkin,label:'蕃新聞 2026/12/18',note:'事件發生於 12/16，新聞在 12/18 發布。讓學生理解日常用品也可能成為詐騙誘因。'},
+{title:'社群廣告中的假投資',date:'12/17 報導 · 臺北、臺中等地',icon:'📈',story:'網路廣告宣稱投資能獲利，群組裡也出現看似成功賺錢的人。警方調查發現，這是刻意營造的假投資情境。',val:'逾 6,720 萬元',detail:'至少 17 人遭受財損，13 人遭起訴',tip:'保證獲利或要求追加款項才能領回資金，都是重大警訊。',q:'群組裡很多人說自己賺錢，能證明是真的嗎？',src:links.invest,label:'中央社 2026/12/17',note:'不要將起訴等同定罪。引導學生辨識群組見證與社會認同的影響。'},
+{title:'沒買遊戲點數，卻收到付款通知',date:'12/15 公布 · 彰化鹿港',icon:'🎮',story:'一名男子收到陌生簡訊，聲稱他購買多張遊戲點數，並要求付款。他對訂單毫無印象，於是到派出所詢問。',val:'成功攔阻',detail:'付款前查證，避免財產損失',good:true,tip:'未曾購買的商品，不要依陌生訊息指示付款。',q:'如果你玩遊戲時收到陌生扣款通知，該找誰？',src:links.game,label:'彰化縣政府 2026/12/15',note:'在地案例。鼓勵學生先找家長或教師，透過可信任管道釐清交易真偽。'},
+{title:'免費影音 APP 造成個資外洩',date:'12/13 公布 · 臺灣中部',icon:'📱',story:'一名男子下載來路不明的 APP，並同意手機存取權限。不法人士取得家庭照片和親友聯絡資料後，開始恐嚇取財。',val:'逾 120 萬元',detail:'公開案例中的財產損失',tip:'只從官方商店下載 APP，並拒絕不必要的存取權限。',q:'看影片的 APP 為什麼要讀取你的通訊錄？',src:links.app,label:'中央社 2026/12/13',note:'不要責怪受害者。若遭威脅，停止付款，保留證據，找可信任的大人和警方協助。'},
+{title:'免費贈品與門票中的螢幕分享陷阱',date:'12/09 報導 · 嘉義警方查獲',icon:'🎁',story:'詐團以免費物品或演唱會門票吸引民眾。假客服要求分享手機畫面，受害者的銀行帳密及驗證碼因此外洩。',val:'29 萬元',detail:'兩名受害者合計財損',tip:'不讓陌生人看見手機畫面、帳密與驗證碼。',q:'螢幕分享時，別人可能看到哪些資料？',src:links.screen,label:'中央社 2026/12/09',note:'案件於今年 4 月破獲，12 月媒體再次報導。螢幕分享本身是正常功能，風險來自不當使用。'},
+{title:'做得很漂亮的網站，也可能是假的',date:'12/09 報導 · 雙北等地',icon:'💻',story:'警方查出有工程師涉嫌協助詐騙集團開發虛假投資網站。網站看起來專業，卻可能只是讓民眾誤信的工具。',val:'約 1.2 億元',detail:'逾 140 人受害，查獲 50 多個假網站',tip:'畫面、標誌與數字都不能單獨證明網站可信。',q:'你會用什麼方法確認網站的真實來源？',src:links.web,label:'中央社 2026/12/09',note:'強調資訊倫理。網站外觀可仿造，應自行尋找官方來源核對，不能只相信搜尋廣告或對方傳來的連結。'},
+{title:'假冒 Apple 的消費異常通知',date:'12/06 公布 · 新竹縣',icon:'🔔',story:'女子收到假冒 Apple 的訊息，宣稱她購買價值 6 萬元的遊戲虛擬寶物。她想取消扣款，卻被假客服誘騙。',val:'約 50 萬元',detail:'假訂單引發真實財產損失',tip:'收到異常帳單，應自行找官方客服核對。',q:'訊息顯示知名品牌名稱，就能相信嗎？',src:links.apple,label:'刑事警察局 2026/12/06',note:'官方新聞標題稱近 50 萬元，媒體報導逾 50 萬元，簡報以約 50 萬元避免過度精確。'},
+{title:'每天聊天的網友，也可能是假身分',date:'12/02 公布 · 彰化福興',icon:'💬',story:'一名女子透過社群網站結識網友。對方推薦投資，還要求開通網路銀行。警方查證後發現對方身分資料不實。',val:'成功攔阻',detail:'銀行行員通報，警方及時協助',good:true,tip:'不要因為信任網友，就交出金錢、帳號或個資。',q:'網路上的自我介紹、照片和資料一定是真的嗎？',src:links.friend,label:'中央社訊息平台 2026/12/02',note:'在地案例。提醒網路交友應保護個資，不單獨與陌生人見面，遇到疑慮與可信任的成人討論。'}
+];
+cases.forEach((c,i)=>add(c.title,'真實案例 '+(i+1)+'/8',`<h2>${c.title}</h2><p class="subtitle">${c.date}（公布或報導日期）</p><div class="case-main"><div class="case-story"><p class="story">${c.story}</p><div class="question">想一想：${c.q}</div></div><div class="case-right"><span class="concept" aria-hidden="true">${c.icon}</span><div class="result ${c.good?'good':''}"><span class="tag ${c.good?'':'red'}">${c.good?'成功攔阻':'案例財損'}</span><div class="val">${c.val}</div><div class="detail">${c.detail}</div></div><div class="tip"><h3>辨識警訊與安全做法</h3><p>${c.tip}</p></div></div></div>`,'來源：'+a(c.label,c.src),c.note));
+add('近期防詐，特別留意這些警訊','防詐趨勢',`<h2>近期防詐，特別留意這些警訊</h2><p class="subtitle">12 月 18 日刑事局提醒：假消費異常詐騙頻傳</p><div class="trend-grid"><div class="trend"><div class="trend-icon">🛍️</div><div><h3>假網購</h3><p>超低價、交易失敗、要求額外認證</p></div></div><div class="trend"><div class="trend-icon">☎️</div><div><h3>假客服</h3><p>訂單錯誤、重複扣款、會員誤設</p></div></div><div class="trend"><div class="trend-icon">🚨</div><div><h3>假冒檢警</h3><p>身分被冒用、要求監管財產</p></div></div><div class="trend"><div class="trend-icon">🔗</div><div><h3>釣魚訊息</h3><p>帳號異常、要求透過陌生連結處理</p></div></div><div class="trend"><div class="trend-icon">🎁</div><div><h3>假贈品</h3><p>免費領取、要求不合理的認證</p></div></div><div class="trend"><div class="trend-icon">📲</div><div><h3>惡意 APP 或螢幕分享</h3><p>索取不必要權限、查看密碼或驗證碼</p></div></div></div>`,'來源：'+a('刑事警察局 2026/12/18',links.service)+'、'+a('2026/12/10',links.stats)+'；案例 3 至 7','說明：真正的檢警不會要求交出金融卡、現金或網銀帳密以監管財產。品牌被冒名不代表品牌本身是詐騙業者。');
+add('詐騙常利用五種心理','辨識心理',`<h2>詐騙常利用五種心理</h2><p class="subtitle">一旦發現自己被催促、被嚇到或太想得到好處，就先停下來</p><div class="psych-grid"><div class="psych"><div class="ico">🎁</div><h3>利益誘惑</h3><p>免費、超低價、聲稱高報酬</p></div><div class="psych"><div class="ico">⚠️</div><h3>恐懼</h3><p>帳號被盜、消費異常、涉案</p></div><div class="psych"><div class="ico">⏳</div><h3>時間壓力</h3><p>要求立即處理，來不及查證</p></div><div class="psych"><div class="ico">🛡️</div><h3>權威信任</h3><p>冒充警察、銀行或知名品牌</p></div><div class="psych"><div class="ico">💬</div><h3>人際信任</h3><p>假朋友、假群組推薦</p></div></div>`,'依近期案例整理（課堂分析）','請學生選一種心理，找出前面哪一個案例利用了它。可接受多重答案，例如假客服同時利用恐懼及時間壓力。');
+add('記住「停、看、查、問」','防詐行動',`<h2>記住「停、看、查、問」</h2><p class="subtitle">遇到不確定的訊息，先採取四個安全行動</p><div class="steps"><div class="step"><div class="han">停</div><h3>停止操作</h3><p>不急著點擊、下載或付款。</p></div><div class="step"><div class="han">看</div><h3>觀察警訊</h3><p>確認來源，留意不合理的要求。</p></div><div class="step"><div class="han">查</div><h3>主動查證</h3><p>從可信任的官方管道確認。</p></div><div class="step"><div class="han">問</div><h3>尋求協助</h3><p>找家長、老師或警察詢問。</p></div></div>`,'防詐行動口訣，依刑事局宣導原則整理','請全班一起念四個字。帶學生練習如何用不同管道查證，而非點擊陌生訊息中附上的客服連結。');
+const quizzes=[
+{title:'挑戰一：免費遊戲點數',scenario:'有人傳訊息說，只要提供遊戲帳號和密碼，就能免費領取點數。',opts:['把帳號密碼傳給對方','停止操作，先向可信任的大人查證','把訊息轉傳給全班同學'],correct:1,feedback:'正確！遊戲帳號密碼不可以交給陌生人。'},
+{title:'挑戰二：免費影音 APP',scenario:'一個免費看影片的 APP 要求讀取通訊錄與相簿。',opts:['全部同意，才能開始使用','先下載，再看看有沒有問題','先停止安裝，確認官方來源和必要權限'],correct:2,feedback:'正確！與功能無關的權限不應隨意開放。'},
+{title:'挑戰三：假客服急著取消扣款',scenario:'客服說帳單有問題，要求你開啟手機螢幕分享並提供驗證碼。',opts:['拒絕分享，改從官方管道查證','按照客服要求操作','把驗證碼傳給客服就好'],correct:0,feedback:'正確！不向陌生人分享螢幕或驗證碼。'}
+];
+quizzes.forEach(q=>add(q.title,'互動挑戰',`<h2>${q.title}</h2><p class="subtitle">請選擇最安全的處理方式</p><div class="quiz" data-correct="${q.correct}" data-feedback="${q.feedback}"><div class="scenario"><div class="msg-label">課堂情境改編</div><p>${q.scenario}</p></div><div class="answers">${q.opts.map((o,i)=>`<button class="answer" data-choice="${i}"><span>${'ABC'[i]}</span>${o}</button>`).join('')}<div class="feedback" aria-live="polite">選一個答案，就會出現解說。</div></div></div>`,'依真實案例改編，非原始詐騙訊息','先請學生思考或舉手投票，再由講者點選答案。若選錯可以重新挑戰。'));
+add('如果真的遇到詐騙，怎麼辦？','安全求助',`<h2>如果真的遇到詐騙，怎麼辦？</h2><p class="subtitle">越早求助，越有機會阻止損失擴大</p><div class="call-grid"><div class="call-step"><div class="n">01</div><h3>停止聯繫</h3><p>停止付款，不再交出密碼或個資。</p></div><div class="call-step"><div class="n">02</div><h3>保存證據</h3><p>保留對話、交易紀錄或相關截圖。</p></div><div class="call-step"><div class="n">03</div><h3>找人幫忙</h3><p>告訴可信任的大人，必要時聯絡銀行及警方。</p></div></div><div class="help-line"><span>反詐騙諮詢 <strong>165</strong></span><span>報案 <strong>110</strong></span></div>`,'來源：'+a('刑事警察局 2026/12/10',links.stats)+'、'+a('165 全民防騙網',links.police),'若懷疑手機感染惡意程式，先中斷該手機的網路連線，使用另一部安全裝置尋求協助。受騙不是受害者的錯，不必害怕求助。');
+add('查證，才是最重要的防詐能力','結語',`<div class="closing-content"><div class="closing-mark">網路防詐行動課</div><h2>不因好奇而點擊<br>不因害怕而照做<br><span class="em">遇到疑問，先查證</span></h2><p>把今天學到的「停、看、查、問」<br>帶回家，和家人一起守護資訊安全。</p></div>`,'反詐騙諮詢 165 ／ 報案 110','收束：請每位學生說出一個自己會採取的安全行動。','dark');
+add('資料來源與延伸閱讀','參考資料',`<h2>資料來源與延伸閱讀</h2><p class="subtitle">可點擊連結閱讀完整新聞或官方宣導</p><div class="source-list">${[
+['12/10 · 刑事警察局','11 月全國電信網路詐欺統計',links.stats],
+['12/18 · 蕃新聞','臺南新市假網拍攔阻案',links.pumpkin],
+['12/17 · 中央社','假投資詐騙案',links.invest],
+['12/15 · 彰化縣政府','鹿港不明遊戲點數簡訊',links.game],
+['12/13 · 中央社','不明 APP 竊取個人資料案',links.app],
+['12/09 · 中央社','LINE 螢幕分享風險',links.screen],
+['12/09 · 中央社','假投資網站查緝',links.web],
+['12/06 · 刑事警察局','假 Apple 消費異常訊息',links.apple],
+['12/02 · 中央社訊息平台','彰化福興假交友投資攔阻',links.friend],
+['12/18 · 刑事警察局','假消費異常最新警訊',links.service]
+].map(x=>'<div class="source-item"><div class="date">'+x[0]+'</div>'+a(x[1],x[2])+'</div>').join('')}</div><div class="source-foot">持續追蹤：${a('165 打詐儀錶板',links.dashboard)} ／ ${a('165 全民防騙網',links.police)}<br>資料截至 2026/12/21；案例日期為公布或報導日，非全部案件清冊。</div>`,'金額均為新臺幣；課堂互動情境為改編','可利用來源頁讓學生觀察官方查證管道。簡報保留公開來源，若日後使用，可再查詢最新統計。');
+const frame=document.getElementById('frame'), stage=document.getElementById('stage');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+frame.innerHTML=slides.map((s,i)=>`<section class="slide ${s.klass}" aria-label="${esc(s.title)}" data-slide="${i}">${i===0?'':`<div class="s-header"><span class="section">${esc(s.section)}</span><span>網路防詐行動課</span></div>`}${s.body}<div class="footer"><span>${s.source}</span><span>${String(i+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}</span></div></section>`).join('');
+let index=0;
+const nodes=[...frame.querySelectorAll('.slide')], prev=document.getElementById('prev'), next=document.getElementById('next'), overview=document.getElementById('overview'), notes=document.getElementById('notes');
+const slideLinks=document.getElementById('slideLinks');
+slideLinks.innerHTML=slides.map((s,i)=>`<button data-jump="${i}"><small>${String(i+1).padStart(2,'0')} · ${esc(s.section)}</small>${esc(s.title)}</button>`).join('');
+function show(n){index=Math.max(0,Math.min(slides.length-1,n));nodes.forEach((e,i)=>{e.classList.toggle('active',i===index);e.setAttribute('aria-hidden',String(i!==index));});document.getElementById('counter').textContent=(index+1)+' / '+slides.length;document.getElementById('currentTitle').textContent=slides[index].title;document.querySelector('#progress>div').style.width=((index+1)/slides.length*100)+'%';prev.disabled=index===0;next.disabled=index===slides.length-1;document.getElementById('noteText').textContent=slides[index].notes;[...slideLinks.children].forEach((b,i)=>b.classList.toggle('current',i===index));}
+function size(){const scale=Math.min(stage.clientWidth/1280,stage.clientHeight/720);frame.style.transform='scale('+scale+')';}
+function toggle(el){el.classList.toggle('open');}
+async function full(){try{if(document.fullscreenElement){await document.exitFullscreen()}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen()}else{alert('此瀏覽器不支援全螢幕，仍可正常播放簡報。')}}catch(e){alert('此瀏覽器無法進入全螢幕，仍可正常播放簡報。')}}
+prev.onclick=()=>show(index-1);next.onclick=()=>show(index+1);document.getElementById('overviewBtn').onclick=()=>toggle(overview);document.getElementById('notesBtn').onclick=()=>toggle(notes);document.getElementById('fullscreen').onclick=full;
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.close).classList.remove('open'));
+slideLinks.onclick=e=>{const b=e.target.closest('[data-jump]');if(b){show(Number(b.dataset.jump));overview.classList.remove('open')}};
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){overview.classList.remove('open');notes.classList.remove('open');return;}if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='o'||e.key==='O'){toggle(overview);return}if(e.key==='n'||e.key==='N'){toggle(notes);return}if(e.key==='f'||e.key==='F'){full();return}if(overview.classList.contains('open'))return;if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();show(index+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(index-1)}if(e.key==='Home'){e.preventDefault();show(0)}if(e.key==='End'){e.preventDefault();show(slides.length-1)}});
+frame.addEventListener('click',e=>{const b=e.target.closest('[data-choice]');if(!b)return;const quiz=b.closest('.quiz'),ok=Number(b.dataset.choice)===Number(quiz.dataset.correct),feedback=quiz.querySelector('.feedback');quiz.querySelectorAll('.answer').forEach(a=>a.classList.remove('correct','wrong'));b.classList.add(ok?'correct':'wrong');feedback.className='feedback '+(ok?'ok':'bad');feedback.textContent=ok?quiz.dataset.feedback:'再想一想：先停止操作，避免交出個資，再尋求可信任的協助。'});
+let x=0,y=0;stage.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});stage.addEventListener('touchend',e=>{if(!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)show(index+(dx<0?1:-1))},{passive:true});
+window.addEventListener('resize',size);document.addEventListener('fullscreenchange',size);if(window.ResizeObserver)new ResizeObserver(size).observe(stage);show(0);size();
+</script>
+</body></html>
