@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>教師情緒紓壓小窩｜老師辛苦了，來喘口氣吧</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            paper: '#F7F3ED',
+            card: '#FFFDF9',
+            ink: '#4A443F',
+            muted: '#8A8179',
+            morandi: {
+              pink: '#E2C2C6',
+              pinkDark: '#C49A9E',
+              blue: '#B7C9D3',
+              blueDark: '#8AA4B3',
+              sage: '#BFCDBE',
+              sageDark: '#8EA68D',
+              yellow: '#EAD9B5',
+              yellowDark: '#CBB17D',
+              lavender: '#CFC6D8',
+              lavenderDark: '#A698B5',
+              terracotta: '#D9A796',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 暖米白紙質感背景 */
+    body {
+      background-color: #F7F3ED;
+      background-image:
+        radial-gradient(#E5DDD2 0.75px, transparent 0.75px),
+        radial-gradient(#E5DDD2 0.75px, #F7F3ED 0.75px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: #4A443F;
+      font-family: 'Noto Sans TC', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* 柔和卡片陰影 */
+    .soft-card {
+      background: #FFFDF9;
+      border: 1.5px solid #EAE2D7;
+      box-shadow: 0 10px 28px -10px rgba(107, 94, 82, 0.14), 0 2px 6px -2px rgba(107, 94, 82, 0.06);
+    }
+
+    /* 按鈕微立體感 */
+    .soft-btn {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .soft-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Bingo 印章動畫 */
+    @keyframes stampPop {
+      0% { transform: scale(2.2) rotate(-18deg); opacity: 0; }
+      60% { transform: scale(0.9) rotate(-8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+    }
+    .stamp-mark {
+      animation: stampPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Bingo 連線格子微發光 */
+    .bingo-win-cell {
+      background-color: #FDF5E6 !important;
+      border-color: #CBB17D !important;
+      box-shadow: inset 0 0 0 2px rgba(203, 177, 125, 0.45);
+    }
+
+    /* 碎紙機：便條紙飛入並縮小粉碎 */
+    @keyframes shredDrop {
+      0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+      35% { transform: translateY(38px) scale(0.96) rotate(-2deg); opacity: 1; }
+      75% { transform: translateY(96px) scale(0.88) rotate(1deg); opacity: 0.9; }
+      100% { transform: translateY(138px) scale(0.6) rotate(0deg); opacity: 0; }
+    }
+    .animate-shred-drop {
+      animation: shredDrop 0.95s cubic-bezier(0.5, 0, 0.75, 0.2) forwards;
+    }
+
+    /* 碎紙條飄散 */
+    @keyframes stripFall {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), 140px) rotate(var(--rot)); opacity: 0; }
+    }
+    .shred-strip {
+      position: absolute;
+      width: 10px;
+      height: 28px;
+      border-radius: 3px;
+      animation: stripFall 1.1s ease-out forwards;
+    }
+
+    /* 泡泡紙氣泡質感 */
+    .bubble-item {
+      position: relative;
+      border-radius: 9999px;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      box-shadow:
+        inset -4px -6px 12px rgba(0, 0, 0, 0.08),
+        inset 5px 6px 12px rgba(255, 255, 255, 0.75),
+        0 4px 8px rgba(74, 68, 63, 0.1);
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .bubble-item::after {
+      content: '';
+      position: absolute;
+      top: 16%;
+      left: 20%;
+      width: 28%;
+      height: 18%;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.7);
+      transform: rotate(-28deg);
+      pointer-events: none;
+    }
+    .bubble-item:hover:not(.popped) {
+      transform: scale(1.06);
+      filter: brightness(1.03);
+    }
+    .bubble-item:active:not(.popped) {
+      transform: scale(0.92);
+    }
+    .bubble-item.popped {
+      transform: scale(0.9);
+      opacity: 0.45;
+      box-shadow:
+        inset 2px 3px 6px rgba(0, 0, 0, 0.12),
+        inset -2px -2px 4px rgba(255, 255, 255, 0.5);
+    }
+    .bubble-item.popped::after {
+      opacity: 0.2;
+    }
+
+    /* 泡泡浮動鼓勵文字 */
+    @keyframes floatUpFade {
+      0% { transform: translate(-50%, 0) scale(0.8); opacity: 0; }
+      25% { transform: translate(-50%, -18px) scale(1.08); opacity: 1; }
+      100% { transform: translate(-50%, -56px) scale(0.95); opacity: 0; }
+    }
+    .bubble-float-text {
+      position: fixed;
+      pointer-events: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #4A443F;
+      background: rgba(255, 253, 249, 0.92);
+      border: 1.5px solid #E2C2C6;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      z-index: 60;
+      box-shadow: 0 4px 12px rgba(74, 68, 63, 0.12);
+      animation: floatUpFade 1.1s ease-out forwards;
+    }
+
+    /* 4-4-6 呼吸圓圈 */
+    .breath-circle {
+      transition-property: transform, background-color, box-shadow;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* 分頁淡入 */
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-panel {
+      animation: tabFadeIn 0.25s ease-out;
+    }
+
+    /* 彩紙 Canvas 覆蓋層 */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 彩紙慶祝 Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- 頂部導覽與標題 -->
+  <header class="w-full max-w-4xl mx-auto px-4 pt-6 pb-3">
+    <div class="soft-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3 text-center sm:text-left">
+        <div class="w-12 h-12 rounded-2xl bg-morandi-pink/60 flex items-center justify-center text-2xl shadow-inner shrink-0">
+          ☕
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-black tracking-tight text-ink">
+            教師情緒紓壓小窩
+          </h1>
+          <p class="text-xs sm:text-sm text-muted">
+            老師辛苦了！課間喘口氣，這裡不改作業、不開會～
+          </p>
+        </div>
+      </div>
+
+      <!-- 音效開關按鈕 -->
+      <button id="sound-toggle-btn" type="button"
+        class="soft-btn flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-morandi-yellow/60 hover:bg-morandi-yellow text-ink text-sm font-bold border border-morandi-yellowDark/30 shadow-sm cursor-pointer">
+        <span id="sound-icon" class="text-base">🔊</span>
+        <span id="sound-label">音效開啟</span>
+      </button>
+    </div>
+
+    <!-- 4 個小遊戲分頁切換 -->
+    <nav class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3" aria-label="紓壓小遊戲選單">
+      <button type="button" data-tab="bingo"
+        class="nav-tab soft-btn rounded-2xl px-3 py-3 text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer border-2">
+        <span>🎯</span><span>教學 Bingo</span>
+      </button>
+      <button type="button" data-tab="shredder"
+        class="nav-tab soft-btn rounded-2xl px-3 py-3 text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer border-2">
+        <span>🗑️</span><span>煩惱碎紙機</span>
+      </button>
+      <button type="button" data-tab="bubble"
+        class="nav-tab soft-btn rounded-2xl px-3 py-3 text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer border-2">
+        <span>🫧</span><span>捏捏泡泡紙</span>
+      </button>
+      <button type="button" data-tab="breath"
+        class="nav-tab soft-btn rounded-2xl px-3 py-3 text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer border-2">
+        <span>🌿</span><span>3 分鐘呼吸</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="w-full max-w-4xl mx-auto px-4 pb-10 flex-1">
+
+    <!-- ==================== 1. 教學現場 Bingo ==================== -->
+    <section id="panel-bingo" class="tab-panel">
+      <div class="soft-card rounded-3xl p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-ink flex items-center gap-2">
+              <span>🎯</span> 教學現場 Bingo（4×4）
+            </h2>
+            <p class="text-xs sm:text-sm text-muted mt-0.5">
+              今天遇到哪幾個？點一下蓋個章！連成一線（橫、直、斜）就送你一段鼓勵語錄。
+            </p>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-center">
+            <span id="bingo-count-badge" class="px-3 py-1.5 rounded-full bg-morandi-sage/40 text-ink text-xs font-bold">
+              已蓋章：0 / 16
+            </span>
+            <button id="bingo-shuffle-btn" type="button"
+              class="soft-btn px-3.5 py-2 rounded-xl bg-morandi-blue/60 hover:bg-morandi-blue text-ink text-xs sm:text-sm font-bold cursor-pointer">
+              🔀 重新洗牌
+            </button>
+          </div>
+        </div>
+
+        <!-- 連線慶祝橫幅 -->
+        <div id="bingo-banner" class="hidden mb-4 rounded-2xl bg-morandi-yellow/60 border-2 border-morandi-yellowDark/50 p-3.5 text-center">
+          <p class="text-base sm:text-lg font-black text-ink">🎉 賓果連線成功！</p>
+          <p id="bingo-quote" class="text-sm text-ink/90 mt-1 font-medium"></p>
+        </div>
+
+        <!-- 4x4 賓果格子 -->
+        <div id="bingo-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+          <!-- 由 JS 動態產生 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 煩惱碎紙機 ==================== -->
+    <section id="panel-shredder" class="tab-panel hidden">
+      <div class="soft-card rounded-3xl p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-ink flex items-center gap-2">
+              <span>🗑️</span> 煩惱碎紙機 / 壓力丟丟樂
+            </h2>
+            <p class="text-xs sm:text-sm text-muted mt-0.5">
+              寫下當下最阿雜的事或一句離譜藉口，讓我們幫你把它粉碎送去外太空！
+            </p>
+          </div>
+          <div class="px-3.5 py-1.5 rounded-full bg-morandi-pink/50 text-ink text-xs sm:text-sm font-bold self-start sm:self-center">
+            今日已清空：<span id="shred-count" class="text-base font-black">0</span> 件煩惱
+          </div>
+        </div>
+
+        <!-- 快速標籤 -->
+        <div class="mb-3">
+          <p class="text-xs font-bold text-muted mb-2">懶得打字？點一下快速填入：</p>
+          <div class="flex flex-wrap gap-2" id="shred-presets">
+            <button type="button" class="soft-btn preset-tag px-3 py-1.5 rounded-full bg-paper border border-morandi-pinkDark/30 text-xs font-bold text-ink hover:bg-morandi-pink/40 cursor-pointer">又忘記帶作業</button>
+            <button type="button" class="soft-btn preset-tag px-3 py-1.5 rounded-full bg-paper border border-morandi-blueDark/30 text-xs font-bold text-ink hover:bg-morandi-blue/40 cursor-pointer">會議開不完</button>
+            <button type="button" class="soft-btn preset-tag px-3 py-1.5 rounded-full bg-paper border border-morandi-sageDark/30 text-xs font-bold text-ink hover:bg-morandi-sage/40 cursor-pointer">家長訊問不停</button>
+            <button type="button" class="soft-btn preset-tag px-3 py-1.5 rounded-full bg-paper border border-morandi-yellowDark/30 text-xs font-bold text-ink hover:bg-morandi-yellow/40 cursor-pointer">印表機又卡紙</button>
+            <button type="button" class="soft-btn preset-tag px-3 py-1.5 rounded-full bg-paper border border-morandi-lavenderDark/30 text-xs font-bold text-ink hover:bg-morandi-lavender/40 cursor-pointer">行政表單交不完</button>
+          </div>
+        </div>
+
+        <!-- 輸入與按鈕 -->
+        <div class="flex flex-col sm:flex-row gap-3 mb-5">
+          <input id="shred-input" type="text" maxlength="60"
+            placeholder="例如：學生說「我的聯絡簿被家裡的貓吃掉了」..."
+            class="flex-1 rounded-2xl border-2 border-[#E4DACB] bg-paper px-4 py-3 text-sm sm:text-base text-ink placeholder:text-muted/70 focus:outline-none focus:border-morandi-blueDark transition-colors" />
+          <button id="shred-btn" type="button"
+            class="soft-btn rounded-2xl px-6 py-3 bg-morandi-pink hover:bg-morandi-pinkDark hover:text-white text-ink font-black text-sm sm:text-base shadow-sm cursor-pointer shrink-0">
+            🌀 丟掉煩惱
+          </button>
+        </div>
+
+        <!-- 動畫舞台：紙條 + 碎紙機 -->
+        <div class="relative rounded-3xl bg-paper border border-[#E6DDD0] p-6 min-h-[230px] flex flex-col items-center justify-end overflow-hidden">
+          <!-- 飄散紙條容器 -->
+          <div id="shred-strips-layer" class="absolute inset-0 pointer-events-none"></div>
+
+          <!-- 動態飛入的便條紙 -->
+          <div id="shred-paper-stage" class="relative w-full max-w-xs flex justify-center h-28 items-end mb-[-12px] z-10 pointer-events-none"></div>
+
+          <!-- 碎紙機本體 -->
+          <div class="relative z-20 w-full max-w-sm">
+            <!-- 投入口 -->
+            <div class="h-3.5 w-[92%] mx-auto bg-[#5D5650] rounded-t-md shadow-inner"></div>
+            <!-- 機身 -->
+            <div class="rounded-2xl bg-morandi-blue/70 border-2 border-morandi-blueDark/50 p-4 text-center shadow-md">
+              <div class="flex items-center justify-center gap-2 text-ink font-bold text-sm">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-morandi-sageDark animate-pulse"></span>
+                <span>外太空煩惱回收機 v2.0</span>
+              </div>
+              <p class="text-xs text-ink/70 mt-1">已投遞的煩惱將化為彩虹紙屑，永不退件</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 拍拍安慰語顯示區 -->
+        <div id="shred-comfort-box" class="mt-4 hidden rounded-2xl bg-morandi-sage/35 border border-morandi-sageDark/30 p-4 text-center">
+          <p class="text-sm sm:text-base font-bold text-ink" id="shred-comfort-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 情緒捏捏泡泡紙 ==================== -->
+    <section id="panel-bubble" class="tab-panel hidden">
+      <div class="soft-card rounded-3xl p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-ink flex items-center gap-2">
+              <span>🫧</span> 情緒捏捏泡泡紙
+            </h2>
+            <p class="text-xs sm:text-sm text-muted mt-0.5">
+              覺得煩躁時就點一點，享受清脆「啵！」聲與可愛鼓勵小字。
+            </p>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-center">
+            <span class="px-3 py-1.5 rounded-full bg-morandi-lavender/50 text-ink text-xs font-bold">
+              已捏破：<span id="bubble-count" class="text-sm font-black">0</span> 顆
+            </span>
+            <button id="bubble-reset-btn" type="button"
+              class="soft-btn px-3.5 py-2 rounded-xl bg-morandi-sage/60 hover:bg-morandi-sage text-ink text-xs sm:text-sm font-bold cursor-pointer">
+              🔄 換一張新的
+            </button>
+          </div>
+        </div>
+
+        <!-- 泡泡網格 -->
+        <div class="rounded-3xl bg-paper border border-[#E6DDD0] p-4 sm:p-6">
+          <div id="bubble-grid" class="grid grid-cols-5 sm:grid-cols-7 md:grid-cols-8 gap-3 sm:gap-4 justify-items-center">
+            <!-- 由 JS 產生 -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 3 分鐘呼吸著陸 ==================== -->
+    <section id="panel-breath" class="tab-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+        <!-- 左側：4-4-6 呼吸圓圈 -->
+        <div class="soft-card rounded-3xl p-5 sm:p-6 flex flex-col items-center justify-between">
+          <div class="w-full text-center mb-2">
+            <h2 class="text-lg sm:text-xl font-black text-ink flex items-center justify-center gap-2">
+              <span>🌿</span> 4-4-6 放鬆呼吸
+            </h2>
+            <p class="text-xs sm:text-sm text-muted mt-1">
+              吸氣 4 秒 → 停留 4 秒 → 吐氣 6 秒，讓緊繃的肩膀放下來。
+            </p>
+          </div>
+
+          <!-- 呼吸圓圈動畫舞台 -->
+          <div class="relative w-60 h-60 flex items-center justify-center my-4">
+            <div class="absolute w-52 h-52 rounded-full border-2 border-dashed border-morandi-sageDark/40"></div>
+            <div id="breath-circle"
+              class="breath-circle w-32 h-32 rounded-full bg-morandi-sage/65 shadow-lg flex flex-col items-center justify-center text-center px-3"
+              style="transition-duration: 4000ms;">
+              <span id="breath-phase" class="text-lg font-black text-ink">準備好了嗎</span>
+              <span id="breath-timer" class="text-2xl font-black text-ink/80 mt-0.5 tabular-nums">4-4-6</span>
+            </div>
+          </div>
+
+          <div class="w-full flex flex-col items-center gap-2">
+            <p id="breath-guide" class="text-xs sm:text-sm text-muted text-center min-h-[1.25rem]">
+              按下開始後，跟著圓圈慢慢放大與縮小
+            </p>
+            <div class="flex items-center gap-3 mt-1">
+              <button id="breath-toggle-btn" type="button"
+                class="soft-btn px-6 py-2.5 rounded-2xl bg-morandi-sage hover:bg-morandi-sageDark hover:text-white text-ink font-black text-sm cursor-pointer">
+                ▶ 開始呼吸
+              </button>
+              <button id="breath-reset-btn" type="button"
+                class="soft-btn px-4 py-2.5 rounded-2xl bg-paper border border-[#DDD3C5] text-ink font-bold text-sm cursor-pointer">
+                重設
+              </button>
+            </div>
+            <p class="text-xs text-muted mt-1">已完成循環：<span id="breath-cycles" class="font-bold text-ink">0</span> 次</p>
+          </div>
+        </div>
+
+        <!-- 右側：5-4-3-2-1 五感尋寶互動檢核清單 -->
+        <div class="soft-card rounded-3xl p-5 sm:p-6 flex flex-col">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-ink flex items-center gap-2">
+                <span>🧭</span> 5-4-3-2-1 五感尋寶
+              </h2>
+              <p class="text-xs sm:text-sm text-muted mt-1">
+                課間快閃著陸法：把飛走的心思溫柔地拉回當下。
+              </p>
+            </div>
+            <button id="grounding-reset-btn" type="button"
+              class="soft-btn text-xs font-bold px-3 py-1.5 rounded-xl bg-paper border border-[#DDD3C5] text-muted hover:text-ink cursor-pointer shrink-0">
+              清除勾選
+            </button>
+          </div>
+
+          <div id="grounding-list" class="space-y-2.5 flex-1">
+            <!-- 由 JS 產生 -->
+          </div>
+
+          <div id="grounding-done-msg" class="hidden mt-4 rounded-2xl bg-morandi-yellow/60 border border-morandi-yellowDark/40 p-3 text-center text-sm font-bold text-ink">
+            ✨ 太棒了，你已經穩穩回到當下了。繼續給自己一個微笑吧！
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-xs text-muted pb-6 px-4">
+    專為台灣教師設計的溫馨紓壓小窩 ・ 完全單機運作、不蒐集任何資料
+  </footer>
+
+  <script>
+    // =========================================================
+    // 1. Web Audio API 療癒合成音效管理器（可一鍵靜音）
+    // =========================================================
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureContext() {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      // 輕柔點擊 / 蓋章聲
+      function playStamp() {
+        const c = ensureContext();
+        if (!c) return;
+        const now = c.currentTime;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(95, now + 0.09);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      }
+
+      // 清脆「啵！」泡泡破掉聲
+      function playPop() {
+        const c = ensureContext();
+        if (!c) return;
+        const now = c.currentTime;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = 'sine';
+        const baseFreq = 380 + Math.random() * 140;
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 2.1, now + 0.045);
+        osc.frequency.exponentialRampToValueAtTime(160, now + 0.085);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      }
+
+      // 碎紙機沙沙聲（短促白噪音）
+      function playShred() {
+        const c = ensureContext();
+        if (!c) return;
+        const duration = 0.7;
+        const bufferSize = Math.floor(c.sampleRate * duration);
+        const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize) * 0.6;
+        }
+        const noise = c.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = c.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1400, c.currentTime);
+        filter.Q.setValueAtTime(1.2, c.currentTime);
+
+        const gain = c.createGain();
+        gain.gain.setValueAtTime(0.16, c.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + duration);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(c.destination);
+        noise.start();
+      }
+
+      // 溫柔連線慶祝和弦
+      function playCelebrate() {
+        const c = ensureContext();
+        if (!c) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const now = c.currentTime + idx * 0.09;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now);
+          osc.stop(now + 0.46);
+        });
+      }
+
+      // 輕柔提示音（呼吸階段切換 / 勾選完成）
+      function playChime(freq = 440) {
+        const c = ensureContext();
+        if (!c) return;
+        const now = c.currentTime;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + 0.36);
+      }
+
+      return {
+        isEnabled: () => enabled,
+        toggle: () => { enabled = !enabled; return enabled; },
+        playStamp,
+        playPop,
+        playShred,
+        playCelebrate,
+        playChime
+      };
+    })();
+
+    // 音效開關綁定
+    const soundBtn = document.getElementById('sound-toggle-btn');
+    const soundIcon = document.getElementById('sound-icon');
+    const soundLabel = document.getElementById('sound-label');
+    soundBtn.addEventListener('click', () => {
+      const on = SoundFX.toggle();
+      soundIcon.textContent = on ? '🔊' : '🔇';
+      soundLabel.textContent = on ? '音效開啟' : '已靜音';
+      if (on) SoundFX.playChime(523.25);
+    });
+
+    // =========================================================
+    // 2. 分頁切換邏輯
+    // =========================================================
+    const navTabs = document.querySelectorAll('.nav-tab');
+    const panels = {
+      bingo: document.getElementById('panel-bingo'),
+      shredder: document.getElementById('panel-shredder'),
+      bubble: document.getElementById('panel-bubble'),
+      breath: document.getElementById('panel-breath'),
+    };
+    const activeTabColors = {
+      bingo: 'bg-morandi-yellow border-morandi-yellowDark text-ink shadow-sm',
+      shredder: 'bg-morandi-pink border-morandi-pinkDark text-ink shadow-sm',
+      bubble: 'bg-morandi-lavender border-morandi-lavenderDark text-ink shadow-sm',
+      breath: 'bg-morandi-sage border-morandi-sageDark text-ink shadow-sm',
+    };
+
+    function switchTab(target) {
+      navTabs.forEach(btn => {
+        const key = btn.dataset.tab;
+        btn.className = 'nav-tab soft-btn rounded-2xl px-3 py-3 text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer border-2 ';
+        if (key === target) {
+          btn.className += activeTabColors[key];
+        } else {
+          btn.className += 'bg-card border-[#E5DCD0] text-muted hover:text-ink hover:bg-paper';
+        }
+      });
+      Object.entries(panels).forEach(([key, el]) => {
+        if (key === target) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+    }
+
+    navTabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        SoundFX.playChime(460);
+        switchTab(btn.dataset.tab);
+      });
+    });
+    switchTab('bingo');
+
+    // =========================================================
+    // 3. 溫柔彩紙慶祝動畫 (Canvas)
+    // =========================================================
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiRaf = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti() {
+      const colors = ['#E2C2C6', '#B7C9D3', '#BFCDBE', '#EAD9B5', '#CFC6D8', '#D9A796'];
+      for (let i = 0; i < 65; i++) {
+        confettiParticles.push({
+          x: window.innerWidth * (0.2 + Math.random() * 0.6),
+          y: -15 - Math.random() * 40,
+          w: 7 + Math.random() * 6,
+          h: 10 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 3.8,
+          vy: 2.2 + Math.random() * 3.2,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.14,
+          alpha: 1,
+        });
+      }
+      if (!confettiRaf) animateConfetti();
+    }
+
+    function animateConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles = confettiParticles.filter(p => p.y < confettiCanvas.height + 30 && p.alpha > 0.05);
+      confettiParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.04;
+        p.rot += p.vRot;
+        if (p.y > confettiCanvas.height * 0.78) p.alpha -= 0.025;
+        confettiCtx.save();
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate(p.rot);
+        confettiCtx.globalAlpha = Math.max(0, p.alpha);
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        confettiCtx.restore();
+      });
+      if (confettiParticles.length > 0) {
+        confettiRaf = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiRaf = null;
+      }
+    }
+
+    // =========================================================
+    // 4. 小遊戲 1：教學現場 Bingo (4x4)
+    // =========================================================
+    const bingoItems = [
+      '聽到「老師我忘記帶課本」',
+      '咖啡放到變冰的',
+      '改考卷改到懷疑人生',
+      '家長在非上班時間傳訊',
+      '講到喉嚨沙啞沒人聽',
+      '一節課叫了 10 次名字',
+      '突然想到忘了交行政表單',
+      '印表機又卡紙了',
+      '「老師我要去上廁所」集體發作',
+      '開會聽到「其實只要花五分鐘」',
+      '下課鐘響前 1 分鐘被問難題',
+      '午休剛趴下就有人吵架',
+      '粉筆斷掉剛好噴到衣服',
+      '聯絡簿簽名簽得像草書',
+      '終於順利準時下班',
+      '學生說出讓人會心一笑的話',
+    ];
+    const stampLabels = ['懂！', '+1', '中！', '嗚嗚', '真！'];
+    const bingoQuotes = [
+      '辛苦了！今天准許自己多喝一杯珍奶！',
+      '你已經做得超級棒，放學後就別想學校的事了～',
+      '能撐過今天的你，根本是教育界的超級英雄！',
+      '深呼吸，今天的小崩潰都會變成明天的笑話。',
+    ];
+
+    const bingoGrid = document.getElementById('bingo-grid');
+    const bingoCountBadge = document.getElementById('bingo-count-badge');
+    const bingoBanner = document.getElementById('bingo-banner');
+    const bingoQuoteEl = document.getElementById('bingo-quote');
+    let bingoState = []; // { text, marked, stamp }
+    let hadBingoLine = false;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getWinningIndices() {
+      const lines = [
+        // 橫
+        [0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11], [12, 13, 14, 15],
+        // 直
+        [0, 4, 8, 12], [1, 5, 9, 13], [2, 6, 10, 14], [3, 7, 11, 15],
+        // 斜
+        [0, 5, 10, 15], [3, 6, 9, 12],
+      ];
+      const winSet = new Set();
+      let lineCount = 0;
+      lines.forEach(line => {
+        if (line.every(idx => bingoState[idx].marked)) {
+          lineCount++;
+          line.forEach(idx => winSet.add(idx));
+        }
+      });
+      return { winSet, lineCount };
+    }
+
+    function initBingo(shouldShuffle = false) {
+      const texts = shouldShuffle ? shuffleArray(bingoItems) : [...bingoItems];
+      bingoState = texts.map(text => ({
+        text,
+        marked: false,
+        stamp: stampLabels[Math.floor(Math.random() * stampLabels.length)],
+      }));
+      hadBingoLine = false;
+      bingoBanner.classList.add('hidden');
+      renderBingo();
+    }
+
+    function renderBingo() {
+      const { winSet, lineCount } = getWinningIndices();
+      const markedCount = bingoState.filter(x => x.marked).length;
+      bingoCountBadge.textContent = `已蓋章：${markedCount} / 16`;
+
+      if (lineCount > 0) {
+        if (!hadBingoLine) {
+          bingoQuoteEl.textContent = bingoQuotes[Math.floor(Math.random() * bingoQuotes.length)];
+          SoundFX.playCelebrate();
+          launchConfetti();
+        }
+        bingoBanner.classList.remove('hidden');
+        hadBingoLine = true;
+      } else {
+        bingoBanner.classList.add('hidden');
+        hadBingoLine = false;
+      }
+
+      bingoGrid.innerHTML = '';
+      bingoState.forEach((cell, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isWin = winSet.has(idx);
+        btn.className =
+          'relative min-h-[96px] sm:min-h-[108px] rounded-2xl p-3 border-2 text-center flex items-center justify-center transition-all cursor-pointer select-none ' +
+          (isWin
+            ? 'bingo-win-cell '
+            : cell.marked
+              ? 'bg-morandi-pink/25 border-morandi-pinkDark/50 '
+              : 'bg-paper border-[#E5DCD0] hover:border-morandi-blueDark/60 hover:bg-morandi-blue/15 ');
+
+        btn.innerHTML = `
+          <span class="text-xs sm:text-sm font-bold leading-snug text-ink ${cell.marked ? 'opacity-65' : ''}">
+            ${cell.text}
+          </span>
+          ${cell.marked ? `
+            <span class="stamp-mark absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded-full border-2 border-morandi-pinkDark text-morandi-pinkDark bg-card/90 text-[11px] font-black shadow-sm">
+              ${cell.stamp}
+            </span>
+          ` : ''}
+        `;
+
+        btn.addEventListener('click', () => {
+          cell.marked = !cell.marked;
+          SoundFX.playStamp();
+          renderBingo();
+        });
+        bingoGrid.appendChild(btn);
+      });
+    }
+
+    document.getElementById('bingo-shuffle-btn').addEventListener('click', () => {
+      SoundFX.playChime(587.33);
+      initBingo(true);
+    });
+    initBingo(false);
+
+    // =========================================================
+    // 5. 小遊戲 2：煩惱碎紙機 / 壓力丟丟樂
+    // =========================================================
+    const shredInput = document.getElementById('shred-input');
+    const shredBtn = document.getElementById('shred-btn');
+    const shredCountEl = document.getElementById('shred-count');
+    const shredPaperStage = document.getElementById('shred-paper-stage');
+    const shredStripsLayer = document.getElementById('shred-strips-layer');
+    const shredComfortBox = document.getElementById('shred-comfort-box');
+    const shredComfortText = document.getElementById('shred-comfort-text');
+
+    const comfortMessages = [
+      '已幫你送去外太空回收！深呼吸，這不是你的錯～',
+      '啪滋！煩惱已經變成彩虹紙屑了，今天先放過自己吧！',
+      '收到了！你的能量很珍貴，別浪費在這件事上了～',
+      '碎紙機表示：「這張特別難嚼，但我幫你吃掉了！」拍拍！',
+      '辛苦了老師！煩惱已永久刪除，等下買點好吃的犒賞自己。',
+    ];
+    let shredCount = 0;
+    let isShredding = false;
+
+    // 快速標籤填入
+    document.querySelectorAll('.preset-tag').forEach(tag => {
+      tag.addEventListener('click', () => {
+        shredInput.value = tag.textContent.trim();
+        shredInput.focus();
+        SoundFX.playChime(500);
+      });
+    });
+
+    function runShredder() {
+      if (isShredding) return;
+      const text = shredInput.value.trim() || '那些說不出口的小煩惱';
+      isShredding = true;
+      shredBtn.disabled = true;
+      SoundFX.playShred();
+
+      // 建立飛入碎紙機的便條紙
+      const note = document.createElement('div');
+      note.className = 'animate-shred-drop w-full rounded-xl bg-morandi-yellow/80 border-2 border-morandi-yellowDark/50 p-3 text-center shadow-md';
+      note.innerHTML = `<p class="text-sm font-bold text-ink break-words">${escapeHtml(text)}</p>`;
+      shredPaperStage.innerHTML = '';
+      shredPaperStage.appendChild(note);
+      shredInput.value = '';
+
+      // 產生飄散的彩色碎紙條
+      setTimeout(() => {
+        const stripColors = ['#E2C2C6', '#B7C9D3', '#BFCDBE', '#EAD9B5', '#CFC6D8'];
+        for (let i = 0; i < 16; i++) {
+          const strip = document.createElement('div');
+          strip.className = 'shred-strip';
+          strip.style.backgroundColor = stripColors[i % stripColors.length];
+          strip.style.left = `${28 + Math.random() * 44}%`;
+          strip.style.top = '52%';
+          strip.style.setProperty('--tx', `${(Math.random() - 0.5) * 140}px`);
+          strip.style.setProperty('--rot', `${(Math.random() - 0.5) * 260}deg`);
+          shredStripsLayer.appendChild(strip);
+          setTimeout(() => strip.remove(), 1150);
+        }
+      }, 450);
+
+      // 更新計數與安慰語
+      setTimeout(() => {
+        shredCount++;
+        shredCountEl.textContent = shredCount;
+        shredComfortText.textContent = comfortMessages[Math.floor(Math.random() * comfortMessages.length)];
+        shredComfortBox.classList.remove('hidden');
+        SoundFX.playChime(659.25);
+        shredPaperStage.innerHTML = '';
+        shredBtn.disabled = false;
+        isShredding = false;
+      }, 980);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    shredBtn.addEventListener('click', runShredder);
+    shredInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') runShredder();
+    });
+
+    // =========================================================
+    // 6. 小遊戲 3：情緒捏捏泡泡紙
+    // =========================================================
+    const bubbleGrid = document.getElementById('bubble-grid');
+    const bubbleCountEl = document.getElementById('bubble-count');
+    const bubbleColors = [
+      'bg-morandi-pink/80',
+      'bg-morandi-blue/80',
+      'bg-morandi-sage/80',
+      'bg-morandi-yellow/80',
+    ];
+    const bubblePhrases = ['啵！', '深呼吸', '你超棒', '放寬心', '辛苦了', '抱抱你', '穩住～', '很讚耶'];
+    let bubblePopCount = 0;
+
+    function buildBubbleSheet() {
+      bubbleGrid.innerHTML = '';
+      const total = 40;
+      for (let i = 0; i < total; i++) {
+        const bubble = document.createElement('button');
+        bubble.type = 'button';
+        bubble.setAttribute('aria-label', '捏破泡泡');
+        const colorClass = bubbleColors[i % bubbleColors.length];
+        bubble.className = `bubble-item w-11 h-11 sm:w-12 sm:h-12 ${colorClass} cursor-pointer`;
+        bubble.addEventListener('click', (e) => {
+          if (bubble.classList.contains('popped')) return;
+          bubble.classList.add('popped');
+          bubblePopCount++;
+          bubbleCountEl.textContent = bubblePopCount;
+          SoundFX.playPop();
+
+          // 偶爾冒出可愛鼓勵小字
+          if (Math.random() < 0.55) {
+            const rect = bubble.getBoundingClientRect();
+            const floater = document.createElement('div');
+            floater.className = 'bubble-float-text';
+            floater.textContent = bubblePhrases[Math.floor(Math.random() * bubblePhrases.length)];
+            floater.style.left = `${rect.left + rect.width / 2}px`;
+            floater.style.top = `${rect.top}px`;
+            document.body.appendChild(floater);
+            setTimeout(() => floater.remove(), 1150);
+          }
+        });
+        bubbleGrid.appendChild(bubble);
+      }
+    }
+
+    document.getElementById('bubble-reset-btn').addEventListener('click', () => {
+      SoundFX.playChime(523.25);
+      buildBubbleSheet();
+    });
+    buildBubbleSheet();
+
+    // =========================================================
+    // 7. 小遊戲 4：4-4-6 呼吸著陸 + 五感尋寶檢核清單
+    // =========================================================
+    const breathCircle = document.getElementById('breath-circle');
+    const breathPhaseEl = document.getElementById('breath-phase');
+    const breathTimerEl = document.getElementById('breath-timer');
+    const breathGuideEl = document.getElementById('breath-guide');
+    const breathToggleBtn = document.getElementById('breath-toggle-btn');
+    const breathResetBtn = document.getElementById('breath-reset-btn');
+    const breathCyclesEl = document.getElementById('breath-cycles');
+
+    const breathSteps = [
+      { label: '吸氣', secs: 4, scale: 'scale(1.42)', bg: '#BFCDBE', guide: '用鼻子慢慢吸氣，想像空氣充滿胸口', chime: 392 },
+      { label: '停留', secs: 4, scale: 'scale(1.42)', bg: '#EAD9B5', guide: '溫柔停留一下，感受當下的穩定', chime: 440 },
+      { label: '吐氣', secs: 6, scale: 'scale(0.95)', bg: '#B7C9D3', guide: '用嘴巴緩緩吐氣，把緊繃一起放出去', chime: 329.63 },
+    ];
+
+    let breathRunning = false;
+    let breathStepIdx = 0;
+    let breathSecLeft = 4;
+    let breathCycles = 0;
+    let breathInterval = null;
+
+    function applyBreathStep() {
+      const step = breathSteps[breathStepIdx];
+      breathSecLeft = step.secs;
+      breathPhaseEl.textContent = step.label;
+      breathTimerEl.textContent = breathSecLeft;
+      breathGuideEl.textContent = step.guide;
+      breathCircle.style.transitionDuration = `${step.secs * 1000}ms`;
+      breathCircle.style.transform = step.scale;
+      breathCircle.style.backgroundColor = step.bg;
+      SoundFX.playChime(step.chime);
+    }
+
+    function stopBreath(resetUI = false) {
+      breathRunning = false;
+      clearInterval(breathInterval);
+      breathInterval = null;
+      breathToggleBtn.textContent = '▶ 開始呼吸';
+      if (resetUI) {
+        breathStepIdx = 0;
+        breathPhaseEl.textContent = '準備好了嗎';
+        breathTimerEl.textContent = '4-4-6';
+        breathGuideEl.textContent = '按下開始後，跟著圓圈慢慢放大與縮小';
+        breathCircle.style.transitionDuration = '600ms';
+        breathCircle.style.transform = 'scale(1)';
+        breathCircle.style.backgroundColor = 'rgba(191, 205, 190, 0.65)';
+      }
+    }
+
+    breathToggleBtn.addEventListener('click', () => {
+      if (breathRunning) {
+        stopBreath(false);
+        return;
+      }
+      breathRunning = true;
+      breathToggleBtn.textContent = '⏸ 暫停';
+      applyBreathStep();
+      breathInterval = setInterval(() => {
+        breathSecLeft--;
+        if (breathSecLeft <= 0) {
+          breathStepIdx++;
+          if (breathStepIdx >= breathSteps.length) {
+            breathStepIdx = 0;
+            breathCycles++;
+            breathCyclesEl.textContent = breathCycles;
+          }
+          applyBreathStep();
+        } else {
+          breathTimerEl.textContent = breathSecLeft;
+        }
+      }, 1000);
+    });
+
+    breathResetBtn.addEventListener('click', () => {
+      stopBreath(true);
+      breathCycles = 0;
+      breathCyclesEl.textContent = '0';
+    });
+
+    // 5-4-3-2-1 五感尋寶
+    const groundingData = [
+      { num: '5', title: '看得到的 5 樣東西', desc: '例如：藍色原子筆、窗外的樹、課表…', color: 'bg-morandi-blue/40' },
+      { num: '4', title: '聽得到的 4 種聲音', desc: '例如：風扇聲、走廊腳步聲、自己的呼吸…', color: 'bg-morandi-sage/40' },
+      { num: '3', title: '摸得到的 3 種觸感', desc: '例如：桌面冰涼感、衣服布料、杯子的溫度…', color: 'bg-morandi-yellow/45' },
+      { num: '2', title: '聞得到的 2 種氣味', desc: '例如：咖啡香、紙張味、教室的空氣…', color: 'bg-morandi-pink/40' },
+      { num: '1', title: '1 個喜歡自己的地方', desc: '例如：我很用心、我撐過了今天、我願意休息…', color: 'bg-morandi-lavender/45' },
+    ];
+    const groundingList = document.getElementById('grounding-list');
+    const groundingDoneMsg = document.getElementById('grounding-done-msg');
+    let groundingChecks = groundingData.map(() => false);
+
+    function renderGrounding() {
+      groundingList.innerHTML = '';
+      groundingData.forEach((item, idx) => {
+        const checked = groundingChecks[idx];
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className =
+          'w-full text-left rounded-2xl p-3 border-2 flex items-center gap-3 transition-all cursor-pointer ' +
+          (checked
+            ? 'bg-morandi-sage/25 border-morandi-sageDark/50 opacity-80'
+            : 'bg-paper border-[#E5DCD0] hover:border-morandi-blueDark/50');
+        row.innerHTML = `
+          <div class="w-10 h-10 rounded-xl ${item.color} flex items-center justify-center font-black text-lg text-ink shrink-0">
+            ${checked ? '✓' : item.num}
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-bold text-ink ${checked ? 'line-through' : ''}">${item.title}</p>
+            <p class="text-xs text-muted truncate">${item.desc}</p>
+          </div>
+        `;
+        row.addEventListener('click', () => {
+          groundingChecks[idx] = !groundingChecks[idx];
+          SoundFX.playStamp();
+          renderGrounding();
+          if (groundingChecks.every(Boolean)) {
+            SoundFX.playCelebrate();
+            launchConfetti();
+          }
+        });
+        groundingList.appendChild(row);
+      });
+      if (groundingChecks.every(Boolean)) {
+        groundingDoneMsg.classList.remove('hidden');
+      } else {
+        groundingDoneMsg.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('grounding-reset-btn').addEventListener('click', () => {
+      groundingChecks = groundingData.map(() => false);
+      renderGrounding();
+    });
+    renderGrounding();
+  </script>
+</body>
+</html>
